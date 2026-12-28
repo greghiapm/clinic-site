@@ -6,12 +6,12 @@
 <PageTitle>@ClinicData.Name · @ClinicData.Tagline</PageTitle>
 
 <div class="demo-banner">
-    Fictional portfolio project · built in C# with Blazor WebAssembly (.NET 10)
+    Fictional portfolio project, built in C# with Blazor WebAssembly (.NET 10)
 </div>
 
 <header class="site-header">
     <nav class="container nav" aria-label="Main">
-        <a href="#top" class="brand"><span>🌿</span> @ClinicData.Name</a>
+        <a href="#top" class="brand"><Leaf /> @ClinicData.Name</a>
         <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="@menuOpen"
                 @onclick="() => menuOpen = !menuOpen">☰</button>
         <ul class="links @(menuOpen ? "open" : null)" @onclick="() => menuOpen = false">
@@ -28,30 +28,33 @@
     <section id="top" class="hero">
         <div class="container hero-grid">
             <div>
-                <p class="badge">@ClinicData.Tagline · in person and online</p>
                 <h1>A safe place to take care of yourself</h1>
                 <p class="lead">
                     Therapy for adults, couples and children, with non-judgemental listening and
-                    psychologists licensed by Brazil's Regional Council of Psychology (CRP).
+                    psychologists licensed by Brazil's Regional Council of Psychology (CRP). Sessions in person in
+                    Londrina or by video.
                 </p>
                 <div class="actions">
                     <a href="#book" class="btn">Book your first session</a>
-                    <a href="#services" class="btn btn-secondary">Explore our services</a>
-                </div>
-                <ul class="highlights">
-                    <li><strong>@Schedule.Professionals.Count</strong> psychologists</li>
-                    <li><strong>@Schedule.Services.Count</strong> types of therapy</li>
-                    <li><strong>100%</strong> confidential</li>
-                </ul>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="bubble b1"></div>
-                <div class="bubble b2"></div>
-                <div class="hero-card">
-                    <span>🌿</span>
-                    <p>"Caring for your mind is caring for your health."</p>
                 </div>
             </div>
+            <svg class="hero-room" viewBox="0 0 520 400" role="img" aria-label="Illustration of the consulting room: two armchairs facing each other, a window and a plant">
+                <rect x="30" y="20" width="460" height="310" fill="#e6efe8" />
+                <rect x="180" y="52" width="160" height="150" fill="#ffffff" />
+                <rect x="190" y="62" width="65" height="130" fill="#cfe0d4" />
+                <rect x="265" y="62" width="65" height="130" fill="#cfe0d4" />
+                <path d="M190 160q30-26 65-8v40h-65zM265 152q36-16 65 6v34h-65z" fill="#9dbba7" />
+                <rect y="330" width="520" height="14" fill="#c9a88f" />
+                <ellipse cx="260" cy="337" rx="190" ry="26" fill="#f2dcd0" />
+                <path d="M84 206q0-26 26-26h16q22 0 22 24v62h64q14 0 14 14v36H84z" fill="#4f6f5c" />
+                <path d="M126 262h92q12 0 12 13t-12 13h-92z" fill="#3a5446" />
+                <path d="M96 316v18M214 316v18" stroke="#3a5446" stroke-width="7" stroke-linecap="round" />
+                <path d="M436 206q0-26-26-26h-16q-22 0-22 24v62h-64q-14 0-14 14v36h142z" fill="#c97b5a" />
+                <path d="M394 262h-92q-12 0-12 13t12 13h92z" fill="#a65f41" />
+                <path d="M424 316v18M306 316v18" stroke="#8a4a30" stroke-width="7" stroke-linecap="round" />
+                <path d="M456 334l-6-44h40l-6 44z" fill="#f7f3ee" />
+                <path d="M470 292c-4-40-26-52-34-78 26 6 38 34 38 60 0-34 6-62 28-78 4 32-10 62-28 96z" fill="#4f6f5c" />
+            </svg>
         </div>
     </section>
 
@@ -59,24 +62,24 @@
         <div class="container">
             <h2 class="section-title">Services</h2>
             <p class="section-subtitle">Choose the kind of support that makes sense for you right now.</p>
-            <div class="grid">
+            <div class="service-list">
                 @foreach (var s in Schedule.Services)
                 {
                     var next = nextSlots.GetValueOrDefault(s.Id);
-                    <article class="card">
-                        <span class="card-icon">@s.Icon</span>
-                        <h3>@s.Name</h3>
-                        <p>@s.Description</p>
-                        <ul class="meta">
-                            <li>⏱ @s.DurationMinutes min</li>
-                            <li>@(s.AllowsOnline ? "🏠 In person or 💻 online" : "🏠 In person only")</li>
-                            <li>💳 @Formats.Currency(s.Price)</li>
-                        </ul>
-                        @if (next is not null)
-                        {
-                            <p class="next-slot">Next available: <strong>@Formats.LongDateTime(next.Value)</strong></p>
-                        }
-                        <button type="button" class="btn btn-secondary" @onclick="() => BookService(s.Id)">Book</button>
+                    <article class="service-row">
+                        <div>
+                            <h3>@s.Name</h3>
+                            <p>@s.Description</p>
+                        </div>
+                        <p class="service-info">
+                            <strong>@Formats.Currency(s.Price)</strong>
+                            @s.DurationMinutes minutes, @(s.AllowsOnline ? "in person or online" : "in person only")
+                            @if (next is not null)
+                            {
+                                <span>Next available: @Formats.LongDateTime(next.Value)</span>
+                            }
+                        </p>
+                        <button type="button" class="btn btn-secondary" @onclick="() => BookService(s.Id)" aria-label="Book @s.Name">Book</button>
                     </article>
                 }
             </div>
@@ -87,21 +90,20 @@
         <div class="container">
             <h2 class="section-title">Our team</h2>
             <p class="section-subtitle">Psychologists with different approaches, so you can find the right fit.</p>
-            <div class="grid grid-3">
+            <div class="team-list">
                 @foreach (var p in Schedule.Professionals)
                 {
-                    <article class="card person">
-                        <span class="avatar">@p.Initials</span>
-                        <h3>@p.Name</h3>
-                        <p class="license">@p.License</p>
-                        <p class="approach">@p.Approach</p>
-                        <p>@p.Bio</p>
-                        <ul class="tags">
-                            @foreach (var id in p.ServiceIds)
-                            {
-                                <li>@Schedule.FindService(id)?.Name</li>
-                            }
-                        </ul>
+                    <article class="person">
+                        <span class="avatar" aria-hidden="true">@p.Initials</span>
+                        <div>
+                            <h3>@p.Name</h3>
+                            <p class="license">@p.License</p>
+                        </div>
+                        <div class="person-text">
+                            <p class="approach">@p.Approach</p>
+                            <p>@p.Bio</p>
+                            <p class="person-services">Offers: @string.Join(", ", p.ServiceIds.Select(id => Schedule.FindService(id)?.Name.ToLowerInvariant()))</p>
+                        </div>
                     </article>
                 }
             </div>
@@ -109,12 +111,12 @@
     </section>
 
     <section id="how-it-works" class="section">
-        <div class="container">
+        <div class="container how">
             <h2 class="section-title">How it works</h2>
             <ol class="steps">
-                <li><span>1</span><h3>Book</h3><p>Choose the service, psychologist and time right here on the website.</p></li>
-                <li><span>2</span><h3>First conversation</h3><p>In the first session you share what you're going through and ask any questions.</p></li>
-                <li><span>3</span><h3>Ongoing support</h3><p>Together you agree on how often to meet and what you want to work on.</p></li>
+                <li><h3>Book</h3><p>Choose the service, psychologist and time right here on the website.</p></li>
+                <li><h3>First conversation</h3><p>In the first session you share what you're going through and ask any questions.</p></li>
+                <li><h3>Ongoing support</h3><p>Together you agree on how often to meet and what you want to work on.</p></li>
             </ol>
         </div>
     </section>
@@ -158,14 +160,15 @@
 <footer id="contact" class="site-footer">
     <div class="container footer-grid">
         <div>
-            <p class="brand"><span>🌿</span> @ClinicData.Name</p>
+            <p class="brand"><Leaf /> @ClinicData.Name</p>
             <p>@ClinicData.Tagline</p>
         </div>
         <div>
             <h3>Contact</h3>
-            <p>📍 @ClinicData.Address</p>
-            <p>📞 @ClinicData.Phone · 💬 @ClinicData.WhatsApp</p>
-            <p>✉️ @ClinicData.Email</p>
+            <p>@ClinicData.Address</p>
+            <p>Phone @ClinicData.Phone</p>
+            <p>WhatsApp @ClinicData.WhatsApp</p>
+            <p>@ClinicData.Email</p>
         </div>
         <div>
             <h3>Opening hours</h3>
@@ -177,7 +180,7 @@
         </div>
     </div>
     <p class="credits">
-        Fictional clinic, psychologists and contact details · portfolio project by Ana Paula Mourão Greghi
+        Fictional clinic, psychologists and contact details. Portfolio project by Ana Paula Mourão Greghi
     </p>
 </footer>
 
@@ -198,7 +201,7 @@
         }
         catch (ScheduleUnavailableException)
         {
-            // the "next available" line is just a card extra; the form shows the error and lets the user retry
+            // the "next available" line is just an extra in the list; the form shows the error and lets the user retry
         }
     }
 

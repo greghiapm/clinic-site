@@ -10,7 +10,6 @@ public sealed record Service(
     string Id,
     string Name,
     string Description,
-    string Icon,
     int DurationMinutes,
     decimal Price,
     bool AllowsOnline);

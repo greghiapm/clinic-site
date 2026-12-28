@@ -10,9 +10,9 @@ public class ScheduleServiceTests
     private static readonly DateTimeOffset Now = new(2026, 12, 10, 9, 0, 0, TimeSpan.Zero);
     private static readonly DateOnly Monday = new(2026, 12, 14);
 
-    private static readonly Service Individual = new("individual", "Individual therapy", "", "", 50, 180m, true);
-    private static readonly Service Child = new("child", "Child psychology", "", "", 50, 190m, false);
-    private static readonly Service Couples = new("couples", "Couples therapy", "", "", 80, 260m, true);
+    private static readonly Service Individual = new("individual", "Individual therapy", "", 50, 180m, true);
+    private static readonly Service Child = new("child", "Child psychology", "", 50, 190m, false);
+    private static readonly Service Couples = new("couples", "Couples therapy", "", 80, 260m, true);
 
     private static readonly Professional Ana = new("ana", "Ana Souza", "CRP", "CBT", "",
         ["individual", "child"],
