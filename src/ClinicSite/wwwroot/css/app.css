@@ -68,12 +68,15 @@ button { font: inherit; }
 }
 
 /* ---------- hero ---------- */
-.hero { background: var(--sand); padding: 3.5rem 0 0; }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.hero { background: var(--sand); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+.hero-grid > div { padding: 3.5rem 0; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; margin: 0 0 1rem; color: var(--green-dark); }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
-.hero-room { width: 100%; display: block; }
+/* the photo runs to the right edge of the screen */
+.hero-room { display: block; width: calc(100% + (100vw - min(1120px, 92vw)) / 2); max-width: none; height: clamp(380px, 44vw, 680px); object-fit: cover; object-position: 60% 45%; }
+.credits a { color: inherit; text-decoration: underline; }
 
 /* ---------- sections ---------- */
 .section { padding: 4.5rem 0; }
@@ -286,10 +289,10 @@ button { font: inherit; }
         background: var(--white); padding: 1.5rem; gap: 1.1rem; border-bottom: 1px solid var(--border);
     }
     .links.open { display: flex; }
-    .hero { padding-top: 2.5rem; }
-    .hero-grid { grid-template-columns: 1fr; }
+    .hero-grid > div { padding: 2.5rem 0 0; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
     .hero-grid { gap: 2rem; }
-    .hero-room { max-width: 420px; }
+    .hero-room { width: 100vw; height: 78vw; margin-left: -4vw; }
     .how { grid-template-columns: 1fr; }
     .service-row { grid-template-columns: 1fr; }
     .service-row .btn { justify-self: start; }
