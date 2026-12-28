@@ -5,11 +5,10 @@
 @if (confirmed is not null)
 {
     <div class="confirmation" role="status">
-        <div class="confirmation-icon">✓</div>
-        <h3>Session booked!</h3>
+        <h3>Session booked</h3>
         <p>
             <strong>@confirmed.Service.Name</strong> with <strong>@confirmed.Professional.Name</strong><br />
-            @Formats.LongDateTime(confirmed.Start) · @ModeLabel(confirmed.Mode)
+            @Formats.LongDateTime(confirmed.Start), @ModeLabel(confirmed.Mode).ToLowerInvariant()
         </p>
         <p class="protocol">Protocol <strong>@confirmed.Protocol</strong></p>
         @if (confirmed.AccessCode is not null)
@@ -37,9 +36,8 @@ else
                 {
                     <button type="button" class="option @Active(model.ServiceId == s.Id)"
                             aria-pressed="@(model.ServiceId == s.Id)" @onclick="() => ChooseService(s.Id)">
-                        <span class="option-icon">@s.Icon</span>
                         <strong>@s.Name</strong>
-                        <small>@s.DurationMinutes min · @Formats.Currency(s.Price)</small>
+                        <small>@s.DurationMinutes min, @Formats.Currency(s.Price)</small>
                     </button>
                 }
             </div>
@@ -65,10 +63,10 @@ else
                 <div class="modes" role="radiogroup" aria-label="Session format">
                     <button type="button" role="radio" class="chip @Active(model.Mode == AppointmentMode.InPerson)"
                             aria-checked="@(model.Mode == AppointmentMode.InPerson)"
-                            @onclick="() => model.Mode = AppointmentMode.InPerson">🏠 In person</button>
+                            @onclick="() => model.Mode = AppointmentMode.InPerson">In person</button>
                     <button type="button" role="radio" class="chip @Active(model.Mode == AppointmentMode.Online)"
                             aria-checked="@(model.Mode == AppointmentMode.Online)" disabled="@(!service.AllowsOnline)"
-                            @onclick="() => model.Mode = AppointmentMode.Online">💻 Online</button>
+                            @onclick="() => model.Mode = AppointmentMode.Online">Online</button>
                     @if (!service.AllowsOnline)
                     {
                         <small class="hint">@service.Name is only available in person.</small>
@@ -161,10 +159,10 @@ else
 
                 <div class="booking-summary">
                     <p>
-                        <strong>@service!.Name</strong> · @Schedule.FindProfessional(model.ProfessionalId)?.Name<br />
-                        @Formats.LongDateTime(model.Date!.Value.ToDateTime(model.Time.Value))
-                        · @ModeLabel(model.Mode)
-                        · @Formats.Currency(service.Price)
+                        <strong>@service!.Name</strong> with @Schedule.FindProfessional(model.ProfessionalId)?.Name<br />
+                        @Formats.LongDateTime(model.Date!.Value.ToDateTime(model.Time.Value)),
+                        @ModeLabel(model.Mode).ToLowerInvariant(),
+                        @Formats.Currency(service.Price)
                     </p>
                     <button type="submit" class="btn" disabled="@sending">@(sending ? "Sending…" : "Confirm booking")</button>
                 </div>
@@ -203,7 +201,7 @@ else
 
     private static string ModeLabel(AppointmentMode mode) => mode == AppointmentMode.Online ? "Online" : "In person";
 
-    /// <summary>Called by the service cards on the page to start with that service already chosen.</summary>
+    /// <summary>Called by the service list on the page to start with that service already chosen.</summary>
     public async Task Select(string serviceId)
     {
         if (confirmed is not null)

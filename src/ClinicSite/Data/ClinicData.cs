@@ -7,26 +7,26 @@ public static class ClinicData
 {
     public const string Name = "Acolher";
     public const string Tagline = "Psychology Clinic";
-    public const string Address = "Rua das Palmeiras, 123 — Room 4 · Centro, Londrina, PR, Brazil";
+    public const string Address = "Rua das Palmeiras, 123, Room 4, Centro, Londrina, PR, Brazil";
     public const string Phone = "+55 (43) 3000-0000";
     public const string WhatsApp = "+55 (43) 90000-0000";
     public const string Email = "contact@acolher.example";
-    public const string OpeningHours = "Monday to Friday, 8 AM to 8 PM · Saturday, 8 AM to 12 PM";
+    public const string OpeningHours = "Monday to Friday, 8 AM to 8 PM. Saturday, 8 AM to 12 PM";
 
     public static readonly IReadOnlyList<Service> Services =
     [
         new("individual", "Individual therapy",
             "A safe space to talk about anxiety, self-esteem, grief, relationships and times of change.",
-            "🌿", 50, 180m, AllowsOnline: true),
+            50, 180m, AllowsOnline: true),
         new("couples", "Couples therapy",
             "Helps couples communicate better, handle conflict and rebuild their agreements.",
-            "🤝", 80, 260m, AllowsOnline: true),
+            80, 260m, AllowsOnline: true),
         new("child", "Child psychology",
             "Play-based sessions for children aged 4 to 12, with ongoing guidance for parents and caregivers.",
-            "🧸", 50, 190m, AllowsOnline: false),
+            50, 190m, AllowsOnline: false),
         new("assessment", "Psychological assessment",
             "Initial interview of the assessment process, with standardised tests and a written report at the end.",
-            "📋", 90, 320m, AllowsOnline: false),
+            90, 320m, AllowsOnline: false),
     ];
 
     private static IReadOnlyList<WorkingHours> Week(DayOfWeek[] days, int fromHour, int toHour) =>

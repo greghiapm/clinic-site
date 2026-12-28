@@ -6,12 +6,12 @@
 <PageTitle>@ClinicData.Name · @ClinicData.Tagline</PageTitle>
 
 <div class="demo-banner">
-    Fictional portfolio project · built in C# with Blazor WebAssembly (.NET 10)
+    Fictional portfolio project, built in C# with Blazor WebAssembly (.NET 10)
 </div>
 
 <header class="site-header">
     <nav class="container nav" aria-label="Main">
-        <a href="#top" class="brand"><span>🌿</span> @ClinicData.Name</a>
+        <a href="#top" class="brand"><Leaf /> @ClinicData.Name</a>
         <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="@menuOpen"
                 @onclick="() => menuOpen = !menuOpen">☰</button>
         <ul class="links @(menuOpen ? "open" : null)" @onclick="() => menuOpen = false">
@@ -28,30 +28,17 @@
     <section id="top" class="hero">
         <div class="container hero-grid">
             <div>
-                <p class="badge">@ClinicData.Tagline · in person and online</p>
                 <h1>A safe place to take care of yourself</h1>
                 <p class="lead">
                     Therapy for adults, couples and children, with non-judgemental listening and
-                    psychologists licensed by Brazil's Regional Council of Psychology (CRP).
+                    psychologists licensed by Brazil's Regional Council of Psychology (CRP). Sessions in person in
+                    Londrina or by video.
                 </p>
                 <div class="actions">
                     <a href="#book" class="btn">Book your first session</a>
-                    <a href="#services" class="btn btn-secondary">Explore our services</a>
-                </div>
-                <ul class="highlights">
-                    <li><strong>@Schedule.Professionals.Count</strong> psychologists</li>
-                    <li><strong>@Schedule.Services.Count</strong> types of therapy</li>
-                    <li><strong>100%</strong> confidential</li>
-                </ul>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="bubble b1"></div>
-                <div class="bubble b2"></div>
-                <div class="hero-card">
-                    <span>🌿</span>
-                    <p>"Caring for your mind is caring for your health."</p>
                 </div>
             </div>
+            <img class="hero-room" src="img/armchair.webp" width="1024" height="818" alt="Wooden armchair with terracotta fabric against a pale wall, on a wooden floor" />
         </div>
     </section>
 
@@ -59,24 +46,24 @@
         <div class="container">
             <h2 class="section-title">Services</h2>
             <p class="section-subtitle">Choose the kind of support that makes sense for you right now.</p>
-            <div class="grid">
+            <div class="service-list">
                 @foreach (var s in Schedule.Services)
                 {
                     var next = nextSlots.GetValueOrDefault(s.Id);
-                    <article class="card">
-                        <span class="card-icon">@s.Icon</span>
-                        <h3>@s.Name</h3>
-                        <p>@s.Description</p>
-                        <ul class="meta">
-                            <li>⏱ @s.DurationMinutes min</li>
-                            <li>@(s.AllowsOnline ? "🏠 In person or 💻 online" : "🏠 In person only")</li>
-                            <li>💳 @Formats.Currency(s.Price)</li>
-                        </ul>
-                        @if (next is not null)
-                        {
-                            <p class="next-slot">Next available: <strong>@Formats.LongDateTime(next.Value)</strong></p>
-                        }
-                        <button type="button" class="btn btn-secondary" @onclick="() => BookService(s.Id)">Book</button>
+                    <article class="service-row">
+                        <div>
+                            <h3>@s.Name</h3>
+                            <p>@s.Description</p>
+                        </div>
+                        <p class="service-info">
+                            <strong>@Formats.Currency(s.Price)</strong>
+                            @s.DurationMinutes minutes, @(s.AllowsOnline ? "in person or online" : "in person only")
+                            @if (next is not null)
+                            {
+                                <span>Next available: @Formats.LongDateTime(next.Value)</span>
+                            }
+                        </p>
+                        <button type="button" class="btn btn-secondary" @onclick="() => BookService(s.Id)" aria-label="Book @s.Name">Book</button>
                     </article>
                 }
             </div>
@@ -87,21 +74,20 @@
         <div class="container">
             <h2 class="section-title">Our team</h2>
             <p class="section-subtitle">Psychologists with different approaches, so you can find the right fit.</p>
-            <div class="grid grid-3">
+            <div class="team-list">
                 @foreach (var p in Schedule.Professionals)
                 {
-                    <article class="card person">
-                        <span class="avatar">@p.Initials</span>
-                        <h3>@p.Name</h3>
-                        <p class="license">@p.License</p>
-                        <p class="approach">@p.Approach</p>
-                        <p>@p.Bio</p>
-                        <ul class="tags">
-                            @foreach (var id in p.ServiceIds)
-                            {
-                                <li>@Schedule.FindService(id)?.Name</li>
-                            }
-                        </ul>
+                    <article class="person">
+                        <span class="avatar" aria-hidden="true">@p.Initials</span>
+                        <div>
+                            <h3>@p.Name</h3>
+                            <p class="license">@p.License</p>
+                        </div>
+                        <div class="person-text">
+                            <p class="approach">@p.Approach</p>
+                            <p>@p.Bio</p>
+                            <p class="person-services">Offers: @string.Join(", ", p.ServiceIds.Select(id => Schedule.FindService(id)?.Name.ToLowerInvariant()))</p>
+                        </div>
                     </article>
                 }
             </div>
@@ -109,12 +95,12 @@
     </section>
 
     <section id="how-it-works" class="section">
-        <div class="container">
+        <div class="container how">
             <h2 class="section-title">How it works</h2>
             <ol class="steps">
-                <li><span>1</span><h3>Book</h3><p>Choose the service, psychologist and time right here on the website.</p></li>
-                <li><span>2</span><h3>First conversation</h3><p>In the first session you share what you're going through and ask any questions.</p></li>
-                <li><span>3</span><h3>Ongoing support</h3><p>Together you agree on how often to meet and what you want to work on.</p></li>
+                <li><h3>Book</h3><p>Choose the service, psychologist and time right here on the website.</p></li>
+                <li><h3>First conversation</h3><p>In the first session you share what you're going through and ask any questions.</p></li>
+                <li><h3>Ongoing support</h3><p>Together you agree on how often to meet and what you want to work on.</p></li>
             </ol>
         </div>
     </section>
@@ -158,14 +144,15 @@
 <footer id="contact" class="site-footer">
     <div class="container footer-grid">
         <div>
-            <p class="brand"><span>🌿</span> @ClinicData.Name</p>
+            <p class="brand"><Leaf /> @ClinicData.Name</p>
             <p>@ClinicData.Tagline</p>
         </div>
         <div>
             <h3>Contact</h3>
-            <p>📍 @ClinicData.Address</p>
-            <p>📞 @ClinicData.Phone · 💬 @ClinicData.WhatsApp</p>
-            <p>✉️ @ClinicData.Email</p>
+            <p>@ClinicData.Address</p>
+            <p>Phone @ClinicData.Phone</p>
+            <p>WhatsApp @ClinicData.WhatsApp</p>
+            <p>@ClinicData.Email</p>
         </div>
         <div>
             <h3>Opening hours</h3>
@@ -177,7 +164,8 @@
         </div>
     </div>
     <p class="credits">
-        Fictional clinic, psychologists and contact details · portfolio project by Ana Paula Mourão Greghi
+        Fictional clinic, psychologists and contact details. Portfolio project by Ana Paula Mourão Greghi
+        <br />Armchair photo: <a href="https://www.flickr.com/photos/castawayvintage/5583977007">CastawayVintage</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, colours adjusted
     </p>
 </footer>
 
@@ -198,7 +186,7 @@
         }
         catch (ScheduleUnavailableException)
         {
-            // the "next available" line is just a card extra; the form shows the error and lets the user retry
+            // the "next available" line is just an extra in the list; the form shows the error and lets the user retry
         }
     }
 
